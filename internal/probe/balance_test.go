@@ -2,17 +2,19 @@ package probe_test
 
 import (
 	"context"
-	"github.com/stellar/go-stellar-sdk/xdr"
+	"encoding/json"
 	"math/big"
 	"runtime"
 	"testing"
 
+	"github.com/stellar/go-stellar-sdk/xdr"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/soroworks/soroprobe/internal/probe"
 	"github.com/soroworks/soroprobe/internal/stellar/stellartest"
 )
+
 
 func i128Val(n int64) xdr.ScVal {
 	p := xdr.Int128Parts{Hi: 0, Lo: xdr.Uint64(uint64(n))} //nolint:gosec // G115: test values are non-negative
@@ -81,4 +83,19 @@ func BenchmarkFormatUnits(b *testing.B) {
 		got = probe.FormatUnits(n, 7)
 	}
 	runtime.KeepAlive(got)
+}
+func TestBalanceRequestJSONRoundTrip(t *testing.T) {
+	req := probe.BalanceRequest{
+		Token:   "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+		Holders: []string{"GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASWKUIC7IVW"},
+	}
+
+	data, err := json.Marshal(req)
+	require.NoError(t, err)
+
+	var decoded probe.BalanceRequest
+	err = json.Unmarshal(data, &decoded)
+	require.NoError(t, err)
+
+	assert.Equal(t, req, decoded)
 }
