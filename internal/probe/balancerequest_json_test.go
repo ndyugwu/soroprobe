@@ -7,10 +7,7 @@ import (
 )
 
 func TestBalanceRequestMarshalsAndUnmarshals(t *testing.T) {
-	fn := t.Parallel
-	if fn != nil {
-		fn()
-	}
+	t.Parallel()
 
 	original := BalanceRequest{
 		Token:   "CCLV77FYLRJMBGTILTKVIM76SI6JY56H7KTT47HE26UF4F265UYRDSR4",

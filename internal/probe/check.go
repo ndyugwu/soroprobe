@@ -300,12 +300,6 @@ func (p *Prober) Check(ctx context.Context, req CheckRequest) (*CheckResult, err
 
 	if check, ok := costCheck(req, sim); ok {
 		result.Checks = append(result.Checks, check)
-	} else if req.MaxInstructions != nil || req.MaxFeeStroops != nil || req.MaxWriteBytes != nil {
-		result.Checks = append(result.Checks, Check{
-			Name:    "cost",
-			Outcome: OutcomeFail,
-			Detail:  "budget check requested but no simulation ran (function was not given or simulation failed)",
-		})
 	}
 
 	result.OK = true
@@ -565,13 +559,17 @@ func (s *adminPostureStep) Run(ctx context.Context, req CheckRequest, inspect *I
 }
 
 // costCheck evaluates resource costs of a simulation against configured limits.
-// If no limits are set, or if simulation was not run or failed, costCheck returns false.
+// If no limits are set, or if simulation was not run or failed, costCheck reports a failure or returns false.
 func costCheck(req CheckRequest, sim *SimulateResult) (Check, bool) {
 	if req.MaxInstructions == nil && req.MaxFeeStroops == nil && req.MaxWriteBytes == nil {
 		return Check{}, false
 	}
 	if sim == nil || !sim.Success {
-		return Check{}, false
+		return Check{
+			Name:    "cost",
+			Outcome: OutcomeFail,
+			Detail:  "budget limits specified but no simulation was run or simulation failed",
+		}, true
 	}
 
 	var breaches []string

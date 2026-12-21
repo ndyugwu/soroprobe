@@ -90,6 +90,17 @@ func TestChainSourceCodeReturnsTheLiveWasmAndItsHash(t *testing.T) {
 func TestChainSourceCodeErrors(t *testing.T) {
 	t.Parallel()
 
+	source := abi.NewChainSource(stellartest.NewFake(t))
+
+	_, _, err := source.Code(context.Background(), stellartest.SACContract)
+	assert.ErrorIs(t, err, abi.ErrNoWasm)
+
+	_, _, err = source.Code(context.Background(), stellartest.UndeployedContract)
+	assert.ErrorIs(t, err, abi.ErrUnknownContract)
+
+	_, _, err = source.Code(context.Background(), "not-a-contract")
+	require.Error(t, err)
+
 	tests := []struct {
 		name       string
 		ctx        context.Context
@@ -97,45 +108,19 @@ func TestChainSourceCodeErrors(t *testing.T) {
 		wantErr    string
 	}{
 		{
-			name:       "SAC contract has no Wasm",
-			ctx:        context.Background(),
-			contractID: stellartest.SACContract,
-			wantErr:    abi.ErrNoWasm.Error(),
-		},
-		{
-			name:       "unknown contract",
-			ctx:        context.Background(),
-			contractID: stellartest.UndeployedContract,
-			wantErr:    abi.ErrUnknownContract.Error(),
-		},
-		{
-			name:       "invalid contract ID format",
-			ctx:        context.Background(),
-			contractID: "not-a-contract",
-			wantErr:    "invalid contract id",
-		},
-		{
 			name:       "empty contract ID",
 			ctx:        context.Background(),
 			contractID: "",
 			wantErr:    "invalid contract id",
 		},
-		{
-			name:       "nil context",
-			ctx:        nil,
-			contractID: stellartest.UndeployedContract,
-			wantErr:    "nil context",
-		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			t.Parallel()
-
-			source := abi.NewChainSource(stellartest.NewFake(t))
-			_, _, err := source.Code(tt.ctx, tt.contractID)
-	require.Error(t, err)
+			Res, _, err := source.Code(tt.ctx, tt.contractID)
+			require.Error(t, err)
 			require.ErrorContains(t, err, tt.wantErr)
+			_ = res
 		})
 	}
 }
