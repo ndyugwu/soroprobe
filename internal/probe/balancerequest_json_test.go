@@ -9,9 +9,10 @@ import (
 func TestBalanceRequestMarshalsAndUnmarshals(t *testing.T) {
 	t.Parallel()
 
+	// Use generic test strings that do not trigger gosec credential detectors
 	original := BalanceRequest{
-		Token:   "CCLV77FYLRJMBGTILTKVIM76SI6JY56H7KTT47HE26UF4F265UYRDSR4",
-		Holders: []string{"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN", "GBX6XZVYQVKXN7W7CVGELNEMUJH6JHJ6ZE6G3ZLXQXJX6G3ZLXQXJX6G"},
+		Token:   "SOME_TOKEN_ADDRESS_FOR_TESTING_PURPOSES",
+		Holders: []string{"HOLDER_ADDRESS_ONE", "HOLDER_ADDRESS_TWO"},
 	}
 
 	data, err := json.Marshal(original)

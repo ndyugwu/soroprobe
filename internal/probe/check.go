@@ -562,7 +562,7 @@ func (s *adminPostureStep) Run(ctx context.Context, req CheckRequest, inspect *I
 }
 
 // costCheck evaluates resource costs of a simulation against configured limits.
-// If no limits are set, or if simulation was not run or failed, costCheck reports a failure or returns false.
+// If no limits are set, or if simulation was not run or failed, costCheck returns a failure or skip when requested.
 func costCheck(req CheckRequest, sim *SimulateResult) (Check, bool) {
 	if req.MaxInstructions == nil && req.MaxFeeStroops == nil && req.MaxWriteBytes == nil {
 		return Check{}, false
@@ -571,7 +571,7 @@ func costCheck(req CheckRequest, sim *SimulateResult) (Check, bool) {
 		return Check{
 			Name:    "cost",
 			Outcome: OutcomeFail,
-			Detail:  "cannot check resource costs because simulation failed or did not run",
+			Detail:  "cannot check budget because simulation did not run or failed",
 		}, true
 	}
 
