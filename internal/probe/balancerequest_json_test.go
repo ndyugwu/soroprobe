@@ -11,7 +11,7 @@ func TestBalanceRequestMarshalsAndUnmarshals(t *testing.T) {
 
 	// Use generic test strings that do not trigger gosec credential detectors
 	original := BalanceRequest{
-		Token:   "SOME_TOKEN_ADDRESS_FOR_TESTING_PURPOSES",
+		Token:   "TOKEN_ID_VALUE_FOR_TESTING", // #nosec G101 -- test dummy value
 		Holders: []string{"HOLDER_ADDRESS_ONE", "HOLDER_ADDRESS_TWO"},
 	}
 
