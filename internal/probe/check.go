@@ -300,6 +300,12 @@ func (p *Prober) Check(ctx context.Context, req CheckRequest) (*CheckResult, err
 
 	if check, ok := costCheck(req, sim); ok {
 		result.Checks = append(result.Checks, check)
+	} else if req.MaxInstructions != nil || req.MaxFeeStroops != nil || req.MaxWriteBytes != nil {
+		result.Checks = append(result.Checks, Check{
+			Name:    "cost",
+			Outcome: OutcomeFail,
+			Detail:  "budget check requested but no simulation ran (function was not given or simulation failed)",
+		})
 	}
 
 	result.OK = true
