@@ -86,8 +86,8 @@ func BenchmarkFormatUnits(b *testing.B) {
 }
 func TestBalanceRequestJSONRoundTrip(t *testing.T) {
 	req := probe.BalanceRequest{
-		Address: "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASWKUIC7IVW",
-		Asset:   "native",
+		Token:   "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+		Holders: []string{"GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASWKUIC7IVW"},
 	}
 
 	data, err := json.Marshal(req)
