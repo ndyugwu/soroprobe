@@ -117,7 +117,7 @@ func TestChainSourceCodeErrors(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			Res, _, err := source.Code(tt.ctx, tt.contractID)
+			res, _, err := source.Code(tt.ctx, tt.contractID)
 			require.Error(t, err)
 			require.ErrorContains(t, err, tt.wantErr)
 			_ = res

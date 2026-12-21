@@ -200,6 +200,9 @@ func (s *expectStep) Run(_ context.Context, req CheckRequest, _ *InspectResult, 
 // inspect report and the simulation once and hands both to every step, so
 // adding a step cannot accidentally add an RPC call.
 func (p *Prober) Check(ctx context.Context, req CheckRequest) (*CheckResult, error) {
+	if (req.MaxInstructions != nil || req.MaxFeeStroops != nil || req.MaxWriteBytes != nil) && req.Function == "" {
+		return nil, errors.New("budget limits (--max-instructions, --max-fee, --max-write-bytes) require --fn")
+	}
 	var disableTypedDecoding bool
 	var lastWasmCheck *Check
 
@@ -568,7 +571,7 @@ func costCheck(req CheckRequest, sim *SimulateResult) (Check, bool) {
 		return Check{
 			Name:    "cost",
 			Outcome: OutcomeFail,
-			Detail:  "budget limits specified but no simulation was run or simulation failed",
+			Detail:  "cannot check resource costs because simulation failed or did not run",
 		}, true
 	}
 
