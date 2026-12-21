@@ -1,6 +1,7 @@
 package scval
 
 import (
+	"fmt"
 	"reflect"
 	"strings"
 	"testing"
@@ -8,6 +9,26 @@ import (
 	"github.com/stellar/go-stellar-sdk/strkey"
 	"github.com/stellar/go-stellar-sdk/xdr"
 )
+
+// ExampleDecode demonstrates how to decode an ScVal into a JSON-marshalable Go value.
+func ExampleDecode() {
+	// Create a registry and encode an integer argument
+	codec := NewRegistry()
+	val, err := codec.Encode("u32:42")
+	if err != nil {
+		panic(err)
+	}
+
+	// Decode the ScVal
+	decoded, err := Decode(val)
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println(decoded)
+	// Output:
+	// 42
+}
 
 func TestDecodeSupportedTypes(t *testing.T) {
 	codec := NewRegistry()
