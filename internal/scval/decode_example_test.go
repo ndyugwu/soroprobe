@@ -10,7 +10,7 @@ import (
 func ExampleDecode() {
 	val := xdr.ScVal{
 		Type: xdr.ScValTypeScvI32,
-		I32:  xdr.Int32(42).Ref(),
+		I32:  func() *xdr.Int32 { v := xdr.Int32(42); return &v }(),
 	}
 	decoded, err := scval.Decode(val)
 	if err != nil {

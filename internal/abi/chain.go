@@ -1,5 +1,11 @@
 package abi
 
+type Code = xdr.ContractCode
+
+func ParseCode(wasm []byte) (*Interface, error) {
+	return ParseWasm(wasm)
+}
+
 import (
 	"bytes"
 	"context"

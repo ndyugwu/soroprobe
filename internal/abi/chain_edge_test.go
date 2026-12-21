@@ -28,7 +28,7 @@ func TestCodeEdgeCases(t *testing.T) {
 	for _, tt := range tests {
 		fn := tt.name
 		t.Run(fn, func(t *testing.T) {
-			_, err := abi.Code(tt.input)
+			_, err := abi.ParseCode(tt.input)
 			if tt.wantErr {
 				assert.Error(t, err)
 			} else {
