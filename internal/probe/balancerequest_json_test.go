@@ -2,9 +2,14 @@ package probe
 
 import (
 	"encoding/json"
-	"reflect"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"reflect"
 )
+
 
 func TestBalanceRequestMarshalsAndUnmarshals(t *testing.T) {
 	t.Parallel()
