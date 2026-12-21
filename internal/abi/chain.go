@@ -14,7 +14,7 @@ import (
 	"github.com/soroworks/soroprobe/internal/stellar"
 )
 
-type Code = xdr.ContractCode
+type Code = xdr.ContractCodeEntry
 
 func ParseCode(wasm []byte) (*Interface, error) {
 	return ParseWasm(wasm)
