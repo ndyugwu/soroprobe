@@ -585,6 +585,9 @@ instead of hiding in the log. --json and --quiet suppress them.`,
 			if file != "" && (adminFn != "" || adminKey != "" || upgradeability || rentPayer != "") {
 				return fmt.Errorf("--admin-fn, --admin-key, --upgradeability and --rent-payer apply to a single contract, not --file")
 			}
+			if (maxInstructions > 0 || maxFee > 0 || maxWriteBytes > 0 || cmd.Flags().Changed("max-instructions") || cmd.Flags().Changed("max-fee") || cmd.Flags().Changed("max-write-bytes")) && function == "" {
+				return fmt.Errorf("budget limits (--max-instructions, --max-fee, --max-write-bytes) require --fn")
+			}
 			if fromSoroForge != "" && (function != "" || len(callArgs) > 0 || expect != "" || standard != "" ||
 				keyFile != "" || len(dataKeys) > 0 || cmd.Flags().Changed("durability") ||
 				adminFn != "" || adminKey != "" || upgradeability || rentPayer != "") {
