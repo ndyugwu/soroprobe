@@ -200,6 +200,9 @@ func (s *expectStep) Run(_ context.Context, req CheckRequest, _ *InspectResult, 
 // inspect report and the simulation once and hands both to every step, so
 // adding a step cannot accidentally add an RPC call.
 func (p *Prober) Check(ctx context.Context, req CheckRequest) (*CheckResult, error) {
+	if (req.MaxInstructions != nil || req.MaxFeeStroops != nil || req.MaxWriteBytes != nil) && req.Function == "" {
+		return nil, errors.New("budget limits (--max-instructions, --max-fee, --max-write-bytes) require --fn")
+	}
 	var disableTypedDecoding bool
 	var lastWasmCheck *Check
 
@@ -559,13 +562,17 @@ func (s *adminPostureStep) Run(ctx context.Context, req CheckRequest, inspect *I
 }
 
 // costCheck evaluates resource costs of a simulation against configured limits.
-// If no limits are set, or if simulation was not run or failed, costCheck returns false.
+// If no limits are set, or if simulation was not run or failed, costCheck returns a failure or skip when requested.
 func costCheck(req CheckRequest, sim *SimulateResult) (Check, bool) {
 	if req.MaxInstructions == nil && req.MaxFeeStroops == nil && req.MaxWriteBytes == nil {
 		return Check{}, false
 	}
 	if sim == nil || !sim.Success {
-		return Check{}, false
+		return Check{
+			Name:    "cost",
+			Outcome: OutcomeFail,
+			Detail:  "cannot check budget because simulation did not run or failed",
+		}, true
 	}
 
 	var breaches []string
