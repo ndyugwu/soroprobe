@@ -1,11 +1,5 @@
 package abi
 
-type Code = xdr.ContractCode
-
-func ParseCode(wasm []byte) (*Interface, error) {
-	return ParseWasm(wasm)
-}
-
 import (
 	"bytes"
 	"context"
@@ -19,6 +13,12 @@ import (
 
 	"github.com/soroworks/soroprobe/internal/stellar"
 )
+
+type Code = xdr.ContractCode
+
+func ParseCode(wasm []byte) (*Interface, error) {
+	return ParseWasm(wasm)
+}
 
 const (
 	contractSpecSection = "contractspecv0"
