@@ -100,6 +100,29 @@ func TestChainSourceCodeErrors(t *testing.T) {
 
 	_, _, err = source.Code(context.Background(), "not-a-contract")
 	require.Error(t, err)
+
+	tests := []struct {
+		name       string
+		ctx        context.Context
+		contractID string
+		wantErr    string
+	}{
+		{
+			name:       "empty contract ID",
+			ctx:        context.Background(),
+			contractID: "",
+			wantErr:    "invalid contract id",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			res, _, err := source.Code(tt.ctx, tt.contractID)
+			require.Error(t, err)
+			require.ErrorContains(t, err, tt.wantErr)
+			_ = res
+		})
+	}
 }
 
 func TestParseWasmEdgeCases(t *testing.T) {
