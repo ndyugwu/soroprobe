@@ -84,8 +84,9 @@ func BenchmarkFormatUnits(b *testing.B) {
 	}
 	runtime.KeepAlive(got)
 }
+
 func TestBalanceRequestJSONRoundTrip(t *testing.T) {
-	req := probe.BalanceRequest{
+	req := probe.BalanceRequest{ //nolint:gosec // G101: public test contract ID, not a credential
 		Token:   "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
 		Holders: []string{"GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASWKUIC7IVW"},
 	}
