@@ -3,8 +3,8 @@ package scval_test
 import (
 	"fmt"
 
-	"github.com/stellar/go-stellar-sdk/xdr"
 	"github.com/soroworks/soroprobe/internal/scval"
+	"github.com/stellar/go-stellar-sdk/xdr"
 )
 
 func ExampleDecode() {

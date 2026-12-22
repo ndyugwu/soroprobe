@@ -15,7 +15,6 @@ import (
 	"github.com/soroworks/soroprobe/internal/stellar/stellartest"
 )
 
-
 func i128Val(n int64) xdr.ScVal {
 	p := xdr.Int128Parts{Hi: 0, Lo: xdr.Uint64(uint64(n))} //nolint:gosec // G115: test values are non-negative
 	return xdr.ScVal{Type: xdr.ScValTypeScvI128, I128: &p}

@@ -7,7 +7,6 @@ import (
 	"reflect"
 )
 
-
 func TestBalanceRequestMarshalsAndUnmarshals(t *testing.T) {
 	t.Parallel()
 
