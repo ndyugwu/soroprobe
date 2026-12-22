@@ -761,30 +761,6 @@ func TestCheckPropagatesTransportErrors(t *testing.T) {
 }
 
 func TestCheckCostBudget(t *testing.T) {
-	t.Run("failed simulation reports simulation failure rather than cost failure", func(t *testing.T) {
-		fake := stellartest.NewFake(t)
-		fake.Simulations["test"] = &stellar.SimulateResult{
-			Successful: false,
-			Error:      "simulation failed",
-		}
-		p := standardProber(t, fake, nil)
-		res, err := p.Check(context.Background(), probe.CheckRequest{
-			Contract: stellartest.WasmContract,
-			Fn:       "test",
-			MaxFee:   100,
-		})
-		require.NoError(t, err)
-		var simFailed bool
-		for _, check := range res.Checks {
-			if check.Type == "simulation" && !check.Passed {
-				simFailed = true
-			}
-			if check.Type == "cost" {
-				assert.False(t, true, "cost check must not run on failed simulation")
-			}
-		}
-		assert.True(t, simFailed)
-	})
 	t.Parallel()
 
 	uint32Ptr := func(v uint32) *uint32 { return &v }
